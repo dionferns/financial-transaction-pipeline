@@ -1,0 +1,37 @@
+category_code,category_name,category_group
+5411,Grocery Stores and Supermarkets,Retail
+5912,Drug Stores and Pharmacies,Retail
+5812,Eating Places and Restaurants,Food & Beverage
+5814,Fast Food Restaurants,Food & Beverage
+5999,Miscellaneous and Specialty Retail,Retail
+5311,Department Stores,Retail
+5651,Family Clothing Stores,Retail
+5661,Shoe Stores,Retail
+5945,Hobby Toy and Game Shops,Retail
+5200,Home Supply Warehouse Stores,Retail
+5734,Computer and Computer Software Stores,Electronics
+5065,Electronic Parts and Equipment,Electronics
+7011,Hotels Motels and Resorts,Travel & Hospitality
+4111,Local and Suburban Commuter Passenger Transportation,Travel & Hospitality
+4511,Air Carriers Airlines,Travel & Hospitality
+4121,Taxicabs and Limousines,Travel & Hospitality
+7941,Athletic Fields Stadiums,Entertainment
+7922,Theatrical Producers and Ticket Agencies,Entertainment
+7832,Motion Picture Theaters,Entertainment
+7993,Video Amusement Game Supplies,Entertainment
+5047,Medical and Dental Laboratories,Healthcare
+8049,Chiropractors,Healthcare
+8011,Doctors and Physicians,Healthcare
+8021,Dentists and Orthodontists,Healthcare
+6011,Financial Institutions,Financial Services
+6012,Financial Institutions – Merchandise,Financial Services
+6051,Non-Financial Institutions – Foreign Currency,Financial Services
+4814,Telecommunication Services,Utilities
+4899,Cable Satellite and Other Pay Television,Utilities
+4900,Utilities – Electric Gas Water,Utilities
+5541,Service Stations,Automotive
+7531,Auto Body Repair Shops,Automotive
+7534,Tire Re-treading and Repair Shops,Automotive
+8299,Schools and Educational Services,Education
+8220,Colleges Universities,Education
+5942,Book Stores,Education

@@ -1,0 +1,29 @@
+country_code,country_name,region
+GB,United Kingdom,Europe
+US,United States,North America
+DE,Germany,Europe
+FR,France,Europe
+ES,Spain,Europe
+IT,Italy,Europe
+NL,Netherlands,Europe
+SE,Sweden,Europe
+NO,Norway,Europe
+DK,Denmark,Europe
+CH,Switzerland,Europe
+IE,Ireland,Europe
+PL,Poland,Europe
+PT,Portugal,Europe
+BE,Belgium,Europe
+AT,Austria,Europe
+FI,Finland,Europe
+AU,Australia,Oceania
+NZ,New Zealand,Oceania
+CA,Canada,North America
+SG,Singapore,Asia Pacific
+HK,Hong Kong,Asia Pacific
+JP,Japan,Asia Pacific
+IN,India,Asia Pacific
+AE,United Arab Emirates,Middle East
+ZA,South Africa,Africa
+BR,Brazil,Latin America
+MX,Mexico,Latin America

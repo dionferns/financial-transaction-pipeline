@@ -1,0 +1,134 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+    schema: RAW
+    description: "Raw tables landed from the ingestion layer — FastAPI events and batch settlement files."
+    tables:
+      - name: raw_transactions
+        description: "Every individual financial transaction received in real time or via batch upload."
+        columns:
+          - name: transaction_id
+            description: "Globally unique identifier for the transaction (UUID4)."
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            description: "Reference to the customer who initiated the transaction."
+            tests:
+              - not_null
+          - name: merchant_id
+            description: "Reference to the merchant involved. Null for peer-to-peer transfers."
+          - name: transaction_type
+            description: "Payment rail classification."
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["purchase", "refund", "transfer", "withdrawal", "deposit"]
+          - name: amount
+            description: "Transaction value in the specified currency. Always positive."
+            tests:
+              - not_null
+          - name: currency
+            description: "ISO 4217 currency code."
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["GBP", "USD", "EUR", "AUD", "CAD", "JPY", "CHF"]
+          - name: status
+            description: "Lifecycle status at the time of ingestion."
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["pending", "authorised", "settled", "declined", "reversed"]
+          - name: timestamp
+            description: "UTC timestamp of when the transaction was initiated."
+            tests:
+              - not_null
+
+      - name: raw_merchants
+        description: "Merchant reference data from onboarding and KYB processes."
+        columns:
+          - name: merchant_id
+            description: "Unique merchant identifier."
+            tests:
+              - unique
+              - not_null
+          - name: merchant_name
+            tests:
+              - not_null
+          - name: category_code
+            description: "Merchant Category Code (MCC) from ISO 18245."
+          - name: country_code
+            description: "ISO 3166-1 alpha-2 country code of merchant registration."
+          - name: onboarded_at
+            description: "Date the merchant was onboarded to the platform."
+
+      - name: raw_customers
+        description: "Customer reference data from the CRM system."
+        columns:
+          - name: customer_id
+            description: "Unique customer identifier."
+            tests:
+              - unique
+              - not_null
+          - name: email
+            tests:
+              - not_null
+          - name: country_code
+            description: "ISO 3166-1 alpha-2 country code of customer registration."
+          - name: created_at
+            description: "Account creation timestamp."
+
+models:
+  - name: stg_transactions
+    description: "Cleaned and type-cast view over raw_transactions. One row per transaction event."
+    columns:
+      - name: transaction_id
+        description: "Primary key — deduplicated UUID."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: amount_gbp
+        description: "Transaction amount cast to numeric(18,2)."
+        tests:
+          - not_null
+      - name: transaction_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["purchase", "refund", "transfer", "withdrawal", "deposit"]
+      - name: currency
+        tests:
+          - accepted_values:
+              values: ["GBP", "USD", "EUR", "AUD", "CAD", "JPY", "CHF"]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ["pending", "authorised", "settled", "declined", "reversed"]
+
+  - name: stg_merchants
+    description: "Cleaned merchant reference data enriched with category descriptions."
+    columns:
+      - name: merchant_id
+        tests:
+          - unique
+          - not_null
+      - name: merchant_name
+        tests:
+          - not_null
+
+  - name: stg_customers
+    description: "Cleaned customer reference data."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - not_null

@@ -1,0 +1,37 @@
+name: financial_pipeline
+version: "1.0.0"
+config-version: 2
+
+profile: financial_pipeline
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  financial_pipeline:
+    staging:
+      +materialized: view
+      +schema: STAGING
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: ANALYTICS
+
+seeds:
+  financial_pipeline:
+    +schema: ANALYTICS
+
+vars:
+  # Configurable look-back window for incremental models.
+  start_date: "2024-01-01"
+  high_value_threshold: 50000

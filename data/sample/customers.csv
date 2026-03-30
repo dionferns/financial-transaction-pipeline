@@ -1,0 +1,26 @@
+customer_id,first_name,last_name,email,country_code,created_at
+CUST-0001,James,Harrison,james.harrison@email.co.uk,GB,2021-02-14T09:23:00Z
+CUST-0002,Sophie,Clarke,sophie.clarke@gmail.com,GB,2020-11-30T14:05:00Z
+CUST-0003,Oliver,Bennett,oliver.bennett@outlook.com,GB,2022-07-08T11:45:00Z
+CUST-0004,Emily,Watson,emily.watson@yahoo.co.uk,GB,2021-05-17T08:30:00Z
+CUST-0005,Liam,Turner,liam.turner@protonmail.com,GB,2023-01-02T16:00:00Z
+CUST-0006,Isabella,Morgan,isabella.morgan@email.co.uk,GB,2020-08-25T10:15:00Z
+CUST-0007,Noah,Edwards,noah.edwards@gmail.com,GB,2022-03-11T13:40:00Z
+CUST-0008,Ava,Hughes,ava.hughes@outlook.com,GB,2021-09-19T07:55:00Z
+CUST-0009,William,Phillips,william.phillips@hotmail.co.uk,GB,2020-06-03T15:20:00Z
+CUST-0010,Charlotte,Robinson,charlotte.robinson@email.com,GB,2023-04-22T09:10:00Z
+CUST-0011,Mason,Campbell,mason.campbell@gmail.com,US,2021-11-15T12:00:00Z
+CUST-0012,Amelia,Mitchell,amelia.mitchell@icloud.com,US,2022-01-28T17:30:00Z
+CUST-0013,Ethan,Parker,ethan.parker@yahoo.com,US,2020-09-07T06:45:00Z
+CUST-0014,Harper,Evans,harper.evans@gmail.com,US,2022-08-14T14:25:00Z
+CUST-0015,Lucas,Collins,lucas.collins@outlook.com,US,2021-03-05T11:00:00Z
+CUST-0016,Mia,Stewart,mia.stewart@email.de,DE,2022-06-30T08:20:00Z
+CUST-0017,Alexander,Müller,alexander.muller@gmail.de,DE,2021-12-18T13:50:00Z
+CUST-0018,Chloé,Dubois,chloe.dubois@gmail.fr,FR,2022-04-09T10:35:00Z
+CUST-0019,Hugo,Martin,hugo.martin@laposte.fr,FR,2021-07-22T15:05:00Z
+CUST-0020,Lena,de Vries,lena.devries@gmail.com,NL,2023-02-17T09:45:00Z
+CUST-0021,Thomas,van Dijk,thomas.vandijk@outlook.nl,NL,2022-10-01T11:30:00Z
+CUST-0022,Zoe,Williams,zoe.williams@gmail.com.au,AU,2021-08-06T07:00:00Z
+CUST-0023,Jack,Thompson,jack.thompson@bigpond.com,AU,2020-12-14T16:40:00Z
+CUST-0024,Mei,Tan,mei.tan@gmail.com,SG,2022-05-25T12:15:00Z
+CUST-0025,Raj,Patel,raj.patel@gmail.com,IN,2021-10-11T14:00:00Z

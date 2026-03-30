@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: fct_transactions
+    description: >
+      Central fact table containing one row per settled or authorised financial
+      transaction, enriched with merchant and customer attributes and risk flags.
+      Use this as the primary starting point for transaction-level analysis.
+    columns:
+      - name: transaction_id
+        description: "Surrogate primary key — UUID from the originating payment processor."
+        tests:
+          - unique
+          - not_null
+      - name: transaction_at
+        tests:
+          - not_null
+      - name: transaction_date
+        tests:
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: merchant_id
+        description: "Foreign key to dim_merchants. Null for peer-to-peer transactions."
+      - name: amount
+        tests:
+          - not_null
+      - name: currency
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["GBP", "USD", "EUR", "AUD", "CAD", "JPY", "CHF"]
+      - name: transaction_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["purchase", "refund", "transfer", "withdrawal", "deposit"]
+      - name: status
+        tests:
+          - not_null
+      - name: risk_score
+        description: "Composite integer risk score (0-4) derived from fraud signal flags."
+
+  - name: dim_merchants
+    description: "Slowly-changing merchant dimension. One row per active merchant."
+    columns:
+      - name: merchant_id
+        tests:
+          - unique
+          - not_null
+      - name: merchant_name
+        tests:
+          - not_null
+      - name: category_code
+        description: "ISO 18245 Merchant Category Code."
+      - name: category_name
+        description: "Human-readable category name from the merchant_categories seed."
+
+  - name: dim_customers
+    description: "Customer dimension. One row per registered customer."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - not_null
+
+  - name: agg_daily_merchant_volume
+    description: >
+      Daily aggregate of transaction volume and value per merchant. Used for
+      merchant settlement reporting and anomaly detection on daily patterns.
+    columns:
+      - name: merchant_id
+        tests:
+          - not_null
+      - name: transaction_date
+        tests:
+          - not_null
+      - name: total_amount
+        tests:
+          - not_null
+      - name: transaction_count
+        tests:
+          - not_null
+
+  - name: agg_customer_spending
+    description: >
+      Monthly spending summary per customer. Feeds customer-facing dashboards
+      and risk-based segmentation models.
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+      - name: spending_month
+        tests:
+          - not_null
+      - name: total_spend
+        tests:
+          - not_null
